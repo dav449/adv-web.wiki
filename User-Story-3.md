@@ -7,7 +7,7 @@ Hiểu được kiến trúc của Laravel, quy trình hoạt động MVC, tạo
 Laravel là một framework PHP mạnh mẽ giúp bạn xây dựng web app theo mô hình MVC (Model-View-Controller).
 Nó giúp tách biệt logic xử lý, giao diện, và dữ liệu, từ đó giúp mã dễ bảo trì, dễ mở rộng, và tăng tốc độ phát triển.
 
-### Tính năng chính của Laravel:
+Tính năng chính của Laravel:
 * Routing đơn giản và linh hoạt: định nghĩa đường dẫn và hành động tương ứng.
 * Eloquent ORM: làm việc với cơ sở dữ liệu bằng cú pháp hướng đối tượng.
 * Blade Template Engine: tạo giao diện động dễ dàng.
@@ -16,7 +16,7 @@ Nó giúp tách biệt logic xử lý, giao diện, và dữ liệu, từ đó g
 * Migration & Seeder: quản lý CSDL có version.
 
 ## 3.2 Cấu trúc thư mục Laravel
-Cấu trúc một project Laravel:
+**Cấu trúc một project Laravel**:
 ```
 laravel_app/
  ├── app/                # Chứa logic chính của ứng dụng (Models, Controllers...)
@@ -31,7 +31,7 @@ laravel_app/
 ```
 
 ## 3.3 Cài đặt và khởi tạo project
-Cài đặt Laravel:
+**Cài đặt Laravel**:
 ```
 composer create-project laravel/laravel blog
 cd blog
@@ -39,7 +39,7 @@ php artisan serve
 ```
 
 ## 3.4 File `.env` và cấu hình hệ thống
-`.env` là nơi lưu thông tin môi trường (Environment variables):
+**`.env` là nơi lưu thông tin môi trường (Environment variables)**:
 ```
 APP_NAME=BlogDemo
 APP_ENV=local
@@ -57,7 +57,7 @@ Cấu hình này được Laravel tự động nạp vào qua `config/app.php` v
 
 
 ## 3.5 Tạo Route, Controller, View đầu tiên
-### Route:
+**Route**:
 ```
 // routes/web.php
 use Illuminate\Support\Facades\Route;
@@ -69,7 +69,7 @@ Route::get('/', function () {
 
 Route::get('/hello', [HelloController::class, 'index']);
 ```
-### Controller:
+**Controller**:
 ```
 php artisan make:controller HelloController
 ```
@@ -86,7 +86,7 @@ class HelloController extends Controller
     }
 }
 ```
-### View:
+**View**:
 ```
 <!-- resources/views/hello.blade.php -->
 @extends('layouts.app')
@@ -99,7 +99,7 @@ class HelloController extends Controller
 
 
 ## 3.6 Giới thiệu Blade Template
-### Ưu điểm của Blade:
+**Ưu điểm của Blade**:
 * Có thể kế thừa (layout/template)
 * Hỗ trợ @section, @yield, @include
 * Dễ viết logic điều kiện, vòng lặp trong HTML.
@@ -118,11 +118,11 @@ class HelloController extends Controller
 ```
 
 ## 3.7 Migration & Eloquent ORM
-Tạo model + migration:
+**Tạo model + migration**:
 ```
 php artisan make:model Post -m
 ```
-### Migration mẫu:
+**Migration mẫu**:
 ```
 Schema::create('posts', function (Blueprint $table) {
   $table->id();
@@ -131,7 +131,7 @@ Schema::create('posts', function (Blueprint $table) {
   $table->timestamps();
 });
 ```
-### Model:
+**Model**:
 ```
 // app/Models/Post.php
 namespace App\Models;
@@ -142,7 +142,7 @@ class Post extends Model {
   protected $fillable = ['title', 'content'];
 }
 ```
-### Tạo bản ghi mới:
+**Tạo bản ghi mới**:
 ```
 Post::create([
   'title' => 'Bài viết đầu tiên',
