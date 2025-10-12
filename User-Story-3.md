@@ -1,6 +1,6 @@
 # laravel Framework Cơ Bản
 
-## Mục tiêu :
+** Mục tiêu **:
 Hiểu được kiến trúc của Laravel, quy trình hoạt động MVC, tạo project mới, chạy server, và thao tác với Controller, Route, View.
 
 ## 3.1 Giới thiệu Laravel Framework
