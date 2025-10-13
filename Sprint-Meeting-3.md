@@ -1,120 +1,77 @@
-🎯 Mục tiêu Sprint
+## **3. Spring 3 – Tích hợp giao diện và hoàn thiện hệ thống**
 
-Tích hợp module Borrow (mượn – trả)
+### **Mục tiêu:**
+- Tích hợp giao diện quản lý bằng Blade hoặc React.
+- Hoàn thiện API và kiểm thử toàn hệ thống.
 
-Viết Unit test
+### **Quy trình thực hiện:**
 
-Hoàn thiện tài liệu và Wiki GitHub
-
-⚙️ 1. Borrow module
-
-Migration
-
-php artisan make:model BorrowRecord -m
-
-
-database/migrations/xxxx_create_borrow_records_table.php
-
-Schema::create('borrow_records', function (Blueprint $table) {
-    $table->id();
-    $table->foreignId('book_id')->constrained('books');
-    $table->string('borrower');
-    $table->date('borrow_date');
-    $table->date('return_date')->nullable();
-    $table->timestamps();
-});
-
-
-Controller
-
-php artisan make:controller BorrowController --resource
-
-🧪 2. Unit Testing
-
-tests/Feature/BookTest.php
-
-public function test_can_create_book()
-{
-    $response = $this->postJson('/api/books', [
-        'title' => 'Test',
-        'author' => 'Tester',
-        'year' => 2024,
-        'genre' => 'Education'
-    ]);
-
-    $response->assertStatus(201)
-             ->assertJsonStructure(['id', 'title']);
-}
-
-
-Chạy test:
-
-php artisan test
-
-📚 3. Tài liệu Wiki và hướng dẫn cài đặt
-
-Tạo file docs/INSTALLATION.md:
-
-touch docs/INSTALLATION.md
-
-
-Nội dung tóm tắt:
-
-# Hướng dẫn cài đặt
-1. Clone dự án
+1. **Tích hợp Blade UI**
    ```bash
-   git clone https://github.com/nhomxx/library-management.git
-   cd library-management
+   php artisan make:controller DashboardController
+   ```
+   Thêm route web:
+   ```php
+   Route::get('/', [DashboardController::class, 'index']);
+   ```
 
+2. **Tạo giao diện hiển thị danh sách sách (`resources/views/books/index.blade.php`)**
+   ```php
+   @foreach($books as $book)
+       <tr>
+           <td>{{ $book->title }}</td>
+           <td>{{ $book->author }}</td>
+           <td>{{ $book->status }}</td>
+       </tr>
+   @endforeach
+   ```
 
-Cài dependencies
+3. **Tích hợp API vào frontend (nếu dùng React/Vue)**
+   ```bash
+   npm install axios
+   ```
+   Ví dụ gọi API trong React:
+   ```javascript
+   useEffect(() => {
+       axios.get('/api/books').then(res => setBooks(res.data));
+   }, []);
+   ```
 
-composer install
-npm install
+4. **Kiểm thử toàn hệ thống**
+   ```bash
+   php artisan test
+   ```
 
+5. **Triển khai lên GitHub và môi trường chạy (Render/Vercel/Heroku)**
+   ```bash
+   git add .
+   git commit -m "Spring 3 – Complete API and UI integration"
+   git push
+   ```
 
-Tạo file .env và chỉnh thông tin DB
-
-Chạy migration
-
-php artisan migrate --seed
-
-
-Chạy server
-
-php artisan serve
-
+6. **Cấu hình CI/CD (nếu có)**
+   - Thêm workflow GitHub Actions `.github/workflows/laravel.yml`:
+     ```yaml
+     name: Laravel Tests
+     on: [push]
+     jobs:
+       test:
+         runs-on: ubuntu-latest
+         steps:
+           - uses: actions/checkout@v3
+           - name: Setup PHP
+             uses: shivammathur/setup-php@v2
+             with:
+               php-version: 8.2
+           - run: composer install
+           - run: php artisan test
+     ```
 
 ---
 
-## ✅ Kết quả Sprint 3
-- Hoàn thiện module Borrow và Book.  
-- Toàn bộ API hoạt động ổn định.  
-- Viết tài liệu Wiki + hướng dẫn cài đặt.  
-- Tích hợp test và xử lý merge conflict thành công.
+### **Kết quả đạt được sau 3 Spring:**
+- Hoàn thiện toàn bộ backend (Laravel API).
+- Tích hợp giao diện cơ bản.
+- Hoạt động đầy đủ CRUD cho Books, Users, và Borrowings.
+- Dự án có thể triển khai trên máy chủ và tiếp tục mở rộng trong giai đoạn sau.
 
----
-
-# 🏁 **Tổng kết 3 Sprint**
-
-| Nội dung | Kết quả |
-|:----------|:--------|
-| Tổng thời gian | 3 tuần |
-| Framework | Laravel 10 |
-| CSDL | MySQL |
-| API | CRUD cho Book & Borrow |
-| Giao diện | Blade + Bootstrap |
-| Test | PHPUnit |
-| Báo cáo | Có Wiki, file hướng dẫn cài đặt đầy đủ |
-
----
-
-👉 **Gợi ý mở rộng:**
-- Thêm xác thực (Auth + Sanctum)  
-- Phân quyền quản trị viên / người dùng  
-- Tích hợp API mobile (React Native / Flutter)
-
----
-
-Nếu bạn muốn, mình có thể **xuất toàn bộ phần trên thành file Markdown (`SPRINT-REPORT.md`)**, format sẵn để bạn chỉ việc push vào `/docs` hoặc `Wiki` trên GitHub.  
-Bạn có muốn mình tạo file đó luôn không (để bạn tải về)?
